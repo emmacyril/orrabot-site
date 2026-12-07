@@ -4,7 +4,7 @@ import type { Downloads as D } from "@/lib/release";
 
 export function Downloads({ downloads }: { downloads: D }) {
   const cards = [
-    { os: "macOS", color: EMI.violet, facts: ["Apple silicon and Intel", "Drag to Applications and open", "First launch: right-click → Open"],
+    { os: "macOS", color: EMI.violet, facts: ["Apple silicon and Intel", "Drag to Applications and open", "First launch: System Settings → Privacy & Security → Open Anyway"],
       links: [["Apple silicon .dmg", downloads.macArm, true], ["Intel .dmg", downloads.macIntel, false]] },
     { os: "Windows", color: EMI.blue, facts: ["64-bit, Windows 10 and 11", "Per-user install, no admin rights", "SmartScreen: More info → Run anyway"],
       links: [["Download .exe", downloads.windows, true]] },

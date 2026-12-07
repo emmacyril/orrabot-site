@@ -1,6 +1,6 @@
 const GROUPS = [
-  { label: "Models", desc: "Your login stays with the provider. OrraBot never bills you for AI usage.", items: [
-    ["Claude", "Anthropic", "#D97757", "C"], ["Codex", "OpenAI", "#111111", "O"], ["Grok", "xAI", "#333333", "G"], ["Your own", "Any ACP CLI or API", "#6A4DFF", "+"],
+  { label: "Models", desc: "Praxiom is built in. Turn on Other AI providers to also use the others. OrraBot never bills you for AI usage.", items: [
+    ["Praxiom", "Built in", "#FF6B3D", "P"], ["Claude", "Anthropic", "#D97757", "C"], ["Codex", "OpenAI", "#111111", "O"], ["Your own", "DeepSeek, local or any API", "#6A4DFF", "+"],
   ] },
   { label: "Computers and apps", desc: "Where bots click, type and browse, and the apps they're allowed to use.", items: [
     ["Box", "Cloud desktops", "#20B486", "B"], ["Docker", "Local VM", "#3D7BFF", "D"], ["Composio", "500+ apps", "#F25C9A", "C"], ["ElevenLabs · Fish", "Voices", "#F2B63D", "V"],
