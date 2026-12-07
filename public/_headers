@@ -1,0 +1,6 @@
+# Cloudflare Workers static assets: mirror next.config.ts headers() for files served from public/
+/policy.json
+  Cache-Control: public, max-age=300, must-revalidate
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

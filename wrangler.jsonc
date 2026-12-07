@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "orrabot-site",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "orrabot-site" }],
+  "images": { "binding": "IMAGES" },
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "f24a9d9fb529413ebfc297d3a104ff55" }],
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "routes": [{ "pattern": "www.orrabot.online", "custom_domain": true }]
+}
