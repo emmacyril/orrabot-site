@@ -67,7 +67,7 @@
     "downloadUrl": "https://orrabot.online/#download"
   },
   "services": {
-    "controlPlaneUrl": "https://accounts.eminifybot.com",
+    "controlPlaneUrl": "https://accounts.orrabot.online",
     "billingUrl": "https://accounts.orrabot.online/v1/billing",
     "voiceUrl": "https://voice.eminifybot.com",
     "voiceKey": "h21DWtfUE2egtO43W6sIhlOa8ptGkPUPlSaOfocm"
