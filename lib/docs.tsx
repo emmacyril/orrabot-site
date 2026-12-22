@@ -20,15 +20,15 @@ export const DOCS: Doc[] = [
         <p>Get the installers from the <a href="/download">download page</a>.</p>
         <h2>2. First run</h2>
         <ol>
-          <li>On <b>Welcome to OrraBot</b>, enter your name (or choose <b>Maybe later</b>) and press <b>Continue</b>.</li>
-          <li><b>Your engines</b> shows which AI engines are <b>Ready</b> and which <b>Need setup</b>. Connect Praxiom here (see <a href="/docs/ai-providers">AI providers</a>).</li>
-          <li><b>Meet your first bot</b>: give it a <b>Bot name</b>, a <b>Color</b> and <b>One standing instruction</b>, then press <b>Start chatting</b>.</li>
+          <li>On <b>Welcome to OrraBot</b>, choose <b>Connect Praxiom</b>, paste your Praxiom API key and press <b>Connect</b> (see <a href="/docs/ai-providers">AI providers</a>). <b>Other ways to connect</b> shows more AIs. <b>Set up later</b> skips this step.</li>
+          <li>OrraBot asks what your company or team is called. Type the name and press <b>Continue</b>, or choose <b>Name it later</b>.</li>
+          <li>You land in a chat with OrraBot, your Chief of Staff. Tell it what you need.</li>
         </ol>
         <h2>3. Name your organisation</h2>
-        <p>An organisation is a separate workspace for one company, client or department, with its own bots, Chief of Staff, channels, memory, AI logins and API keys. Your first one is called “My organisation”. Rename it from the menu bar: <b>Organisations → Rename Current Organisation…</b></p>
+        <p>An organisation is a separate workspace for one company, client or department, with its own bots, Chief of Staff, channels, memory, AI logins and API keys. Until you name it, your first one is called “My organisation”. Rename it from the menu bar: <b>Organisations → Rename Current Organisation…</b></p>
         <p>To add another, choose <b>Organisations → New Organisation…</b> (<K>⌘⇧O</K> / <K>Ctrl+Shift+O</K>), enter the <b>Organisation or company name</b>, then pick <b>Open</b> or <b>Stay here</b>.</p>
         <h2>4. Create more bots</h2>
-        <p>In the sidebar choose <b>New → New Bot</b> (<K>⌘N</K> / <K>Ctrl+N</K>). Start from a <b>Blank bot</b> (send it <code>/setup</code> to shape its role) or a <b>Starting role</b> from the built-in roles, then press <b>Create bot</b>.</p>
+        <p>Press the + button at the top of the sidebar and choose <b>New bot</b> (<K>⌘N</K> / <K>Ctrl+N</K>). OrraBot makes the bot straight away and opens its chat. Say what you need, and the bot sets itself up for the job. For a ready-made team, choose <b>Templates</b> in the same menu.</p>
       </>
     ),
   },
@@ -42,22 +42,22 @@ export const DOCS: Doc[] = [
         <p>Praxiom is OrraBot’s AI provider, and new bots start on it.</p>
         <ol>
           <li>Get an API key at <a href="https://cloud.praxiomai.io">cloud.praxiomai.io</a>.</li>
-          <li>In the <b>Connect Praxiom</b> card, paste it into <b>Praxiom API key</b> and press <b>Connect</b>. OrraBot checks the key with Praxiom before saving it.</li>
+          <li>In the <b>Connect Praxiom</b> card (on the welcome screen, or in <b>Settings → AI</b>), paste it into <b>Praxiom API key</b> and press <b>Connect</b>. OrraBot checks the key with Praxiom before saving it.</li>
         </ol>
         <h2>Other AI providers</h2>
-        <p>The <b>Other AI providers</b> switch is off by default. Turn it on in <b>Settings → Engines</b>, or at the bottom of the model picker, to also use Claude, Codex, DeepSeek, local models or your own provider. Bots already using another engine keep it.</p>
+        <p>The <b>Other AI providers</b> switch is off by default. Turn it on in <b>Settings → AI</b>, or at the bottom of the model picker, to also use Claude, Codex, DeepSeek, local models or your own provider. Bots already using another engine keep it.</p>
         <h2>Add a provider</h2>
-        <p>With the switch on, choose <b>Add AI provider</b> in the model picker (or in Settings → Engines). Pick a preset:</p>
+        <p>With the switch on, choose <b>Add AI provider</b> in the model picker or in <b>Settings → AI</b>. Pick a <b>Provider</b>:</p>
         <ul>
           <li><b>Ollama (on this computer)</b></li>
           <li><b>LM Studio (on this computer)</b></li>
           <li><b>DeepSeek</b></li>
           <li><b>Custom (any OpenAI-compatible endpoint)</b></li>
         </ul>
-        <p>Fill in the address, API key (leave empty for local models) and <b>Model ID</b>. When you see “Connected — the model answered.” it appears under <b>Your AI providers</b>. Keys are kept on this computer.</p>
+        <p>Check the <b>Endpoint (API base URL)</b>, paste the <b>API key</b> (local models don’t need one) and choose a <b>Model</b> (<b>Load models</b> lists them). Press <b>Test connection</b>. When you see “Connected — the model answered.”, press <b>Add provider</b>. It then shows under <b>Your AI providers</b>. Keys are kept on this computer.</p>
         <p className="tip">Running a local model? Start Ollama, LM Studio or a similar server first, then reopen the model picker.</p>
-        <h2>Other API keys</h2>
-        <p><b>Settings → Connections → Model providers</b> also accepts Anthropic, OpenAI-compatible (with a base URL, e.g. for OpenRouter or Groq), xAI and Mistral keys.</p>
+        <h2>Other keys</h2>
+        <p>Keys for voices, computers, apps and helpers are in <b>Settings → AI → Other services</b>.</p>
       </>
     ),
   },
@@ -68,41 +68,45 @@ export const DOCS: Doc[] = [
     body: (
       <>
         <h2>The sidebar</h2>
-        <p>Bots are listed like contacts under <b>Pinned</b>, <b>Group chats</b>, <b>Bot threads</b> and <b>Bots</b>. You’ll also find <b>Team map</b>, <b>Automations</b>, <b>Connected apps</b> and <b>Templates</b>. Change the look with the density options <b>Comfortable</b>, <b>Compact</b> or <b>Avatars only</b>.</p>
+        <p>Bots are listed like contacts under <b>Pinned</b>, <b>Group chats</b>, <b>Bot threads</b> and <b>Bots</b>. The + button at the top of the sidebar has <b>New bot</b>, <b>New group chat</b>, <b>Add department</b> and <b>Templates</b>. <b>Connect apps</b> sits at the bottom of the sidebar (it says <b>Apps</b> once an app is connected). Click your picture at the bottom for <b>Automations</b>, <b>Team map</b>, <b>Settings</b> and, once you have some, <b>Archived bots</b>.</p>
+        <p className="tip">Turn on <b>Advanced mode</b> at the bottom of Settings to see more tools in the sidebar and every setting.</p>
         <h2>Bot actions</h2>
-        <p>Right-click a bot for <b>Pin</b>, <b>Make Chief of Staff</b>, <b>Move to team</b>, <b>Mark as Unread</b>, <b>Edit Profile</b>, <b>Duplicate</b> and <b>Archive</b>. Archived bots stay under <b>Archived bots</b>, where you can <b>Restore</b> them.</p>
+        <p>Right-click a bot for <b>Pin</b>, <b>Move to department</b>, <b>Mark as unread</b>, <b>New thread</b>, <b>Rename</b> and <b>Archive</b>. <b>More</b> has <b>Edit profile</b>, <b>Make Chief of Staff</b> and <b>Duplicate</b>. Archived bots stay under <b>Archived bots</b>, where you can <b>Restore</b> them.</p>
         <h2>Chief of Staff</h2>
-        <p>One bot per organisation can be the Chief of Staff, which hands out work to the others and follows up. It needs a Claude or ACP engine.</p>
+        <p>The Chief of Staff is the bot with the crown. At first it is OrraBot. It hands out work to the other bots and follows up. To pick another bot, right-click it and choose <b>More → Make Chief of Staff</b>. You can’t choose it when that bot’s AI can’t lead other bots.</p>
         <h2>Group chats</h2>
-        <p>Choose <b>New group chat</b>, give it a name (for example “Website launch”), optionally a team, pick the bots and press <b>Create group chat</b>. You need at least one bot first.</p>
-        <h2>Teams</h2>
-        <p>Group bots into sections with <b>New team…</b>. Reorder sections with <K>⌥↑</K>/<K>⌥↓</K> (<K>Alt</K> on Windows and Linux).</p>
+        <p>Press + and choose <b>New group chat</b>. Type a <b>Group name</b> (for example “Product launch”), pick the bots and press <b>Create group chat</b>. You need at least one bot first.</p>
+        <h2>Departments</h2>
+        <p>Group bots into sections with <b>Add department</b> in the + menu, or right-click a bot and choose <b>Move to department → New department…</b>. To reorder sections, select a section heading and press <K>⌥↑</K>/<K>⌥↓</K> (<K>Alt</K> on Windows and Linux).</p>
       </>
     ),
   },
   {
     slug: "automations",
     title: "Automations",
-    summary: "Schedules, run logs and webhooks that start work without you.",
+    summary: "Schedules and app triggers that start work without you.",
     body: (
       <>
-        <p>Open <b>Automations</b> in the sidebar. It has three tabs: <b>Schedule</b>, <b>Run logs</b> and <b>Webhooks</b>. Use <b>New automation</b> to create one.</p>
-        <h2>Schedules</h2>
-        <ul>
-          <li><b>Scheduled task:</b> ask a bot to do something later or on repeat.</li>
-          <li><b>Scheduled call:</b> bring several bots together at a set time.</li>
-        </ul>
-        <p>Choose where results go with <b>Post results to</b> (for example a dedicated results thread), and what happens <b>If the previous run is still working</b>: <b>Skip this occurrence</b> or <b>Queue one run</b>.</p>
-        <h2>Run logs</h2>
-        <p>Every run is listed with how it started (scheduled, manual or webhook) and its status: queued, running, waiting, completed, failed, cancelled or missed. Search and filter by status; <b>Mark all as read</b> clears the failure count.</p>
-        <h2>Webhooks</h2>
+        <p>Click your picture at the bottom of the sidebar and choose <b>Automations</b>. Use <b>Show as</b> to see them as a <b>List</b> or a <b>Calendar</b>.</p>
+        <h2>Make one</h2>
         <ol>
-          <li>In <b>Webhooks</b>, choose <b>Create your first webhook</b>, pick the bot that receives tasks and press <b>Create webhook</b>.</li>
-          <li>Copy the private URL. It is shown once. The <b>Setup</b> tab’s <b>Copy command</b> gives a ready-made test command.</li>
-          <li>Send a POST with a JSON body such as <code>{`{"task":"Summarise today's orders"}`}</code>. The new webhook shows <b>Waiting for test</b>, then <b>Request received</b>. Press <b>Turn on</b>.</li>
+          <li>Press <b>New</b>.</li>
+          <li>Under <b>What should happen?</b>, say it in your own words, for example “every morning at 9, send me a summary of my inbox”.</li>
+          <li>Pick a bot in <b>Who should do it?</b> and press <b>Set it up</b>. The bot sets it up in its chat.</li>
         </ol>
-        <p>Instead of keeping the secret in the URL, you can send it as an <code>Authorization: Bearer …</code> header. <b>Generate new private URL</b> replaces the secret, so old commands stop working. <b>Advanced options</b> let you set default instructions, where to run, accepted event types and how many unfinished tasks are allowed at once.</p>
-        <p className="tip">Keep OrraBot open so it can receive webhook requests.</p>
+        <p>To fill it in yourself, choose <b>Set it up yourself</b>, pick <b>On a schedule</b>, <b>When something happens in an app</b> or <b>When another app sends something</b>, and press <b>Continue</b>.</p>
+        <h2>Schedules</h2>
+        <p>Choose <b>When</b> and <b>Who does it</b>, tell the bot what to do each time, and press <b>Save</b>. <b>More options</b> lets you make it a <b>Call</b> that brings several bots together, choose where results go (<b>Post results to</b>), and, for a repeating one, what happens <b>If the previous run is still working</b>: <b>Skip this occurrence</b> or <b>Queue one run</b>.</p>
+        <h2>Runs</h2>
+        <p>Click an automation to see its <b>Recent runs</b>. From there you can <b>Run now</b>, <b>Pause</b>, <b>Edit</b> or <b>Delete</b> it. At the bottom of the page, turn on <b>Keep this computer awake for scheduled automations</b> so they run on time.</p>
+        <h2>When another app sends something (webhooks)</h2>
+        <ol>
+          <li>Press <b>New</b>, choose <b>Set it up yourself</b>, then <b>When another app sends something</b> and <b>Continue</b>.</li>
+          <li>Choose <b>Who should do it?</b>, fill in <b>What should it do?</b> and press <b>Set it up</b>.</li>
+          <li>Under <b>Paste this address into the other app</b>, press <b>Copy address</b> and paste it into the other app. Each time that app sends something, your bot does what you asked.</li>
+        </ol>
+        <p>Apps that can’t use the full address can send the secret as an <code>Authorization: Bearer …</code> header. You’ll find it under <b>More</b>, in <b>Show secret / settings</b>. <b>Replace address</b> makes a new address, and the old one stops working. In the editor, <b>More</b> also lets you choose where it runs, which kinds of request it accepts, and how many it handles at once.</p>
+        <p className="tip">Keep OrraBot open so it can receive.</p>
       </>
     ),
   },
@@ -112,15 +116,20 @@ export const DOCS: Doc[] = [
     summary: "Give bots extra tools by connecting MCP servers.",
     body: (
       <>
-        <p>Go to <b>Plugins → MCP servers → Add server</b>. There are three ways to add one:</p>
-        <ul>
-          <li><b>Run a command</b> (local): enter a <b>Server name</b>, the <b>Executable command</b>, <b>Arguments</b> (one per line) and <b>Environment</b> (<code>KEY=value</code> per line).</li>
-          <li><b>Connect to a URL</b>: choose Streamable HTTP, or SSE for older servers. Put tokens in a header such as <code>Authorization: Bearer …</code>, never in the address. Servers that only offer an OAuth sign-in are not supported.</li>
-          <li><b>Paste config</b>: paste an <code>{`{"mcpServers": {…}}`}</code> block from another MCP client.</li>
-        </ul>
-        <p>New servers are saved switched off. Press <b>Test</b>, then turn the server on. No restart is needed.</p>
+        <p>Open <b>Connect apps</b> (or <b>Apps</b>) at the bottom of the sidebar, choose <b>MCP servers</b>, then <b>Add server</b>.</p>
+        <ol>
+          <li>Paste the server’s link, or the setup command or <code>{`{"mcpServers": {…}}`}</code> block you were given. OrraBot reads it and says what it is ready to add.</li>
+          <li>To fill it in by hand, open <b>Edit details</b> and choose:
+            <ul>
+              <li><b>Connect to a URL</b>: enter a <b>Server name</b> and the <b>Server URL</b>, and pick <b>Streamable HTTP (most servers)</b> or <b>SSE (older servers)</b>. Put keys in <b>Headers</b> (for example Authorization, with Bearer and your key), never in the address.</li>
+              <li><b>Run a command</b>: enter a <b>Server name</b>, the <b>Executable command</b>, <b>Arguments · one per line</b> and any <b>Environment variables</b>.</li>
+            </ul>
+          </li>
+          <li>Press <b>Add</b>.</li>
+        </ol>
+        <p>OrraBot tests a new server and turns it on once it answers. If the server needs you to sign in, your browser opens for it. Press <b>Test</b> to check a server again. No restart is needed.</p>
         <h2>Per bot</h2>
-        <p>Every enabled server is available to every bot by default. To limit a bot, open its <b>Tools → Access → MCP servers</b>. <b>Use every enabled server</b> returns it to the default.</p>
+        <p>Every server that is on is available to every bot by default. To limit a bot, click its name at the top of the chat to open its panel, open <b>Bot settings</b> and choose <b>Apps it can use</b>. Each MCP server has its own switch. In Advanced mode it’s under <b>Access → MCP servers</b>, where <b>Use every enabled server</b> returns the bot to the default.</p>
       </>
     ),
   },
@@ -133,37 +142,70 @@ export const DOCS: Doc[] = [
         <p>Connected apps let bots use the tools your organisation already has. They run through your own free Composio account; each organisation uses its own key.</p>
         <ol>
           <li>Create a free account at <a href="https://composio.dev">composio.dev</a>.</li>
-          <li>Copy a key: a project key (starts with <code>ak_</code>) from the project’s <b>Settings → API keys</b>, or a Composio Connect key (starts with <code>ck_</code>) from <b>Sessions &amp; API Key</b>.</li>
-          <li>In OrraBot, open <b>Connected apps</b> in the sidebar. On <b>Turn on connected apps</b>, paste the key and press <b>Save</b>.</li>
+          <li>Copy a key: a project key (starts with <code>ak_</code>) from the project’s API keys page, or a Composio Connect key (starts with <code>ck_</code>) from <b>Sessions &amp; API Key</b>.</li>
+          <li>In OrraBot, open <b>Connect apps</b> at the bottom of the sidebar. On <b>Turn on connected apps</b>, paste the key and press <b>Save</b>.</li>
         </ol>
-        <p>You can also enter or change it in <b>Settings → Connections → Connected apps (Composio key)</b>. The key stays on this computer.</p>
+        <p>You can also enter or change it in <b>Settings → AI → Other services</b>, under <b>Composio key</b>. The key is kept for this organisation only.</p>
         <p className="tip">“Composio did not accept that key”? Check you copied the whole key, including the <code>ak_</code> or <code>ck_</code> prefix.</p>
+      </>
+    ),
+  },
+  {
+    slug: "google",
+    title: "Google",
+    summary: "Connect Gmail, Calendar, Drive and more through Google’s own MCP servers.",
+    body: (
+      <>
+        <p>The <b>Google</b> card in <b>Apps</b> connects your bots to Google’s own MCP servers: Gmail, Calendar, Drive, Docs, Sheets, Slides, Tasks, Chat and Contacts, each with its own switch. You sign in to Google once, and every service you turn on uses that sign-in.</p>
+        <h2>Set up your own Google app</h2>
+        <p>Google needs an app (an OAuth client) in your own Google Cloud project.</p>
+        <ol>
+          <li>Open the <a href="https://console.cloud.google.com/">Google Cloud console</a> and create a project.</li>
+          <li>In <b>APIs &amp; Services → Library</b>, turn on the MCP API of each service you want, such as <b>Gmail MCP API</b>, and the service’s own API, such as <b>Gmail API</b>.</li>
+          <li>In <b>APIs &amp; Services → OAuth consent screen</b>, choose the <b>Personal</b> user type. Only your own Google account can sign in, and the sign-in doesn’t run out after 7 days. (For someone else’s account, choose <b>External</b> and add them as a test user; Google then ends sign-ins after 7 days.)</li>
+          <li>In <b>APIs &amp; Services → Credentials</b>, create an <b>OAuth client ID</b> of type <b>Desktop app</b> and tick <b>Use this client for an AI-powered agent</b>. Google refuses requests from a client without it.</li>
+          <li>Paste the client ID and secret into the Google card and choose <b>Save and connect</b>.</li>
+        </ol>
+        <p>The secret stays on your computer and is never shown again. To change apps, choose <b>Change Google app</b>; you then sign in again.</p>
+        <p className="tip">Signed in, but the bots’ requests are refused? The client is missing <b>Use this client for an AI-powered agent</b>. Tick it in Google Cloud (or create a new client), paste the ID and secret again and connect.</p>
+        <h2>Limits</h2>
+        <ul>
+          <li>One Google account at a time. To switch, disconnect and connect again.</li>
+          <li>Google limits how many requests each Cloud project makes per day, shared by every bot using your app.</li>
+          <li>Sending in Google Chat may need a Chat app set up in the same project.</li>
+        </ul>
+        <p>Google’s own guide: <a href="https://developers.google.com/workspace/guides/configure-mcp-servers">Configure the Google MCP servers</a>.</p>
       </>
     ),
   },
   {
     slug: "phone-and-remote-access",
     title: "Phone and remote access",
-    summary: "Pair your phone or another computer, and reach your bots on the go.",
+    summary: "Pair your phone or another computer, and reach your bots from anywhere.",
     body: (
       <>
-        <p>Open <b>Settings → Remote access</b> (or <b>Pair a device</b> in the sidebar). Choose how devices connect:</p>
-        <ul>
-          <li><b>Secure HTTPS pairing</b> (recommended): works from anywhere through a secure tunnel. You confirm with a code sent to your email.</li>
-          <li><b>Tailscale pairing</b>: for devices on your Tailscale network (MagicDNS required).</li>
-          <li><b>Direct Wi-Fi pairing</b>: for devices on the same network.</li>
-        </ul>
+        <p>Everything about phones and other computers is in <b>Settings → Devices</b>.</p>
         <h2>Pair a phone</h2>
         <ol>
-          <li>Install the OrraBot companion app on your phone (Android: from the <a href="/download">download page</a>).</li>
-          <li>On the desktop, open <b>Settings → Remote access</b> and choose <b>Pair a device</b>.</li>
-          <li>Scan the QR code in the phone app, or under <b>Having trouble?</b> type the <b>Pairing address</b> and <b>Manual code</b>.</li>
+          <li>Install the OrraBot app on your phone (Android: from the <a href="/download">download page</a>).</li>
+          <li>On the desktop, open <b>Settings → Devices</b>, choose <b>Add a device</b>, then <b>Phone</b>.</li>
+          <li>Choose how your phone will reach this computer (see below) and press <b>Turn on and show code</b>.</li>
+          <li>Scan the code from inside the OrraBot app, not the phone’s camera. You can also type the code shown under <b>Or type this code in the app</b>, or use <b>Copy link</b>. An encrypted code has nothing to type.</li>
         </ol>
-        <p>Codes work once and expire after five minutes. Use <b>Create a new code</b> if one runs out.</p>
-        <h2>Manage devices</h2>
-        <p><b>Paired devices</b> lists everything connected, with an <b>Allow computer view</b> switch for each device. Turn on <b>Keep this computer awake</b> so bots stay reachable.</p>
+        <p>A code works once, until the time shown under it. If it runs out, choose <b>Create a new code</b>.</p>
+        <h2>How your phone reaches this computer</h2>
+        <ul>
+          <li><b>Same Wi-Fi</b>: the phone and the computer are on the same network.</li>
+          <li><b>Private network</b>: both are on your Tailscale network.</li>
+          <li><b>Anywhere, through OrraBot</b>: works from any network. It needs a free OrraBot sign-in on this computer; press <b>Sign in</b> when you pair. It is end-to-end encrypted, so only your phone and this computer can read it.</li>
+        </ul>
+        <p>Turn on <b>Keep this computer awake</b> so your bots stay reachable while you’re away.</p>
         <h2>Control another computer</h2>
-        <p><b>Connect to another computer</b> turns this desktop into a client of another OrraBot desktop, using the code shown there.</p>
+        <p>Both computers need OrraBot and Tailscale, signed in to the same Tailscale account.</p>
+        <ol>
+          <li>On the computer you want to open, go to <b>Settings → Devices</b>, choose <b>Add a device</b>, then <b>Computer</b> and <b>Open this computer elsewhere</b>. Follow the steps until it shows a link.</li>
+          <li>On the other computer, choose <b>Add a device</b>, then <b>Computer</b> and <b>Connect to another</b>. Paste the link into <b>Link or address</b> and press <b>Connect</b>.</li>
+        </ol>
       </>
     ),
   },
@@ -173,20 +215,22 @@ export const DOCS: Doc[] = [
     summary: "Export and restore a full, password-protected backup.",
     body: (
       <>
+        <p>Backups are in <b>Settings → Import &amp; export</b>.</p>
         <h2>Export</h2>
         <ol>
-          <li>Open <b>Settings → Backups</b> and choose <b>Export full backup</b>.</li>
-          <li>Set a <b>Backup password</b> of at least 12 characters and confirm it. The password cannot be recovered, so store it safely.</li>
-          <li>Save the encrypted <code>.ombbackup</code> file.</li>
+          <li>Under <b>Take things out</b>, find <b>Export full backup</b> and press <b>Export…</b>.</li>
+          <li>Set a <b>Backup password</b> of at least 12 characters and type it again in <b>Confirm backup password</b>. The password cannot be recovered, so store it safely.</li>
+          <li>Press <b>Export…</b> and save the encrypted <code>.ombbackup</code> file.</li>
         </ol>
-        <p><b>Included:</b> bots, conversations, instructions, local files, non-secret settings, drafts and preferences.<br /><b>Not included:</b> saved account credentials and connections, external sign-ins and remote virtual machine disks. Reconnect these after restoring.</p>
+        <p>A backup has your bots, conversations, instructions, local files and non-secret settings, plus drafts and preferences. It does not have saved account credentials and connections, sign-ins to other AI apps, or the disks of remote desktops. Reconnect these after restoring.</p>
         <h2>Import</h2>
         <ol>
-          <li>Choose <b>Import backup</b> and pick the <code>.ombbackup</code> file (up to 10 GB).</li>
-          <li>Enter the password and press <b>Validate backup</b>.</li>
-          <li>Type <code>REPLACE</code> to confirm, then <b>Replace installation</b>. OrraBot restarts.</li>
+          <li>Under <b>Bring things in</b>, find <b>Import backup</b>, press <b>Choose file…</b> and pick the <code>.ombbackup</code> file (up to 50 GB of data).</li>
+          <li>Enter the <b>Password for this backup</b> and press <b>Validate backup</b>.</li>
+          <li>Type <code>REPLACE</code> to confirm, then press <b>Replace installation</b>.</li>
+          <li>When the backup is ready, press <b>Restart and restore</b>.</li>
         </ol>
-        <p className="tip">Importing replaces everything; it does not merge. OrraBot keeps a safety backup of your current data first. Schedules, webhooks and scheduled calls arrive paused so nothing runs by surprise.</p>
+        <p className="tip">Importing replaces everything; it does not merge. OrraBot keeps a safety backup of your current data first. Routines, webhooks and calendar calls arrive paused, so nothing runs by surprise.</p>
       </>
     ),
   },
@@ -196,24 +240,27 @@ export const DOCS: Doc[] = [
     summary: "Move around OrraBot without the mouse.",
     body: (
       <>
-        <p>On Windows and Linux, use <K>Ctrl</K> for <K>⌘</K> and <K>Alt</K> for <K>⌥</K>. Press <K>⌘/</K> in the app to see the cheat sheet.</p>
+        <p>On Windows and Linux, use <K>Ctrl</K> for <K>⌘</K> and <K>Alt</K> for <K>⌥</K>. Press <K>⌘/</K> in the app (or <K>?</K> when you’re not typing) to see the cheat sheet.</p>
         <table>
           <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
           <tbody>
             {[
               ["⌘K", "Command palette"],
               ["⌘N", "New bot"],
+              ["⌘⇧N", "New thread with the selected bot"],
               ["⌘⇧O", "New organisation"],
               ["⌘1 – ⌘9", "Jump to a bot"],
               ["⌘⇧[  /  ⌘⇧]", "Previous / next bot"],
               ["⌘F", "Find in conversation"],
+              ["⌘L", "Focus the chat input"],
+              ["⌘\\", "Collapse or expand the sidebar"],
               ["Return", "Send message"],
               ["⇧Return", "New line"],
               ["↑", "Edit your last message (empty composer)"],
               ["Esc", "Close panel"],
               ["⌘Return", "Save group instructions"],
               ["⌥↑  /  ⌥↓", "Reorder sidebar sections"],
-              ["⌘,", "Settings (macOS)"],
+              ["⌘,", "Settings"],
               ["⌘/  or  ?", "Keyboard cheat sheet"],
             ].map(([k, a]) => <tr key={k}><td><K>{k}</K></td><td>{a}</td></tr>)}
           </tbody>
@@ -227,11 +274,11 @@ export const DOCS: Doc[] = [
     summary: "How OrraBot checks for and installs new versions.",
     body: (
       <>
-        <p>OrraBot checks for a new version shortly after it starts, then every hour. Nothing downloads until you say so.</p>
+        <p>OrraBot checks for a new version shortly after it starts, then every hour, and downloads it by itself.</p>
         <ul>
-          <li>Open <b>Settings → General → Updates</b> and press <b>Check for updates</b>.</li>
-          <li>When a version is available, press <b>Download</b>, then <b>Restart and install</b>. On macOS a downloaded update also installs when you quit.</li>
-          <li>The profile menu shows “Version X available” when there’s something new.</li>
+          <li>To check now, open <b>Settings → This app</b> and press <b>Check for updates</b> under <b>Updates</b>.</li>
+          <li>When a version is ready, press <b>Restart and install</b>. On macOS and Windows you can also leave it: OrraBot installs it by itself the next time you’re away and nothing is running.</li>
+          <li>Turn off <b>Install updates automatically</b> to decide yourself. Then nothing downloads or installs until you choose <b>Check for updates</b>.</li>
         </ul>
         <p>You can always install the newest version by hand from the <a href="/download">download page</a>; your bots and data are kept.</p>
       </>
@@ -244,7 +291,7 @@ export const DOCS: Doc[] = [
     body: (
       <>
         <h2>A bot says it can’t reach its AI</h2>
-        <p>Check <b>Settings → Engines</b>. Make sure Praxiom is connected (or that the provider the bot uses is set up), and that the key is still valid. For local models, make sure the model server is running.</p>
+        <p>Check <b>Settings → AI</b>. Make sure Praxiom is connected (or that the provider the bot uses is set up), and that the key is still valid. For local models, make sure the model server is running.</p>
         <h2>Bots stopped taking new work</h2>
         <p>The organisation may have hit its monthly budget. Check <b>Organisations → Usage This Month…</b> and raise the limit in <b>Brand, Budget and Billing…</b>.</p>
         <h2>“Permission denied” on another organisation’s files</h2>
@@ -252,11 +299,11 @@ export const DOCS: Doc[] = [
         <h2>macOS or Windows blocks the installer</h2>
         <p>macOS: try to open OrraBot once, then open <b>System Settings → Privacy &amp; Security</b>, choose <b>Open Anyway</b> and confirm (on macOS 14 and earlier: right-click the app and choose <b>Open</b>). Windows SmartScreen: <b>More info → Run anyway</b>.</p>
         <h2>The phone won’t pair</h2>
-        <p>Pairing codes expire after five minutes; create a new one. For Direct Wi-Fi pairing both devices must be on the same network. Try <b>Secure HTTPS pairing</b> if the network blocks local connections.</p>
+        <p>A pairing code works once and only for a short time. If it ran out, choose <b>Create a new code</b>. On <b>Same Wi-Fi</b> both devices must be on the same network. If the network blocks that, pair again and choose <b>Anywhere, through OrraBot</b> (it needs a free OrraBot sign-in).</p>
         <h2>Webhooks don’t fire</h2>
-        <p>OrraBot must be open, the webhook turned on, and the URL current. If you generated a new private URL, update the sender.</p>
+        <p>OrraBot must be open, the automation turned on, and the address current. If you chose <b>Replace address</b>, paste the new address into the other app.</p>
         <h2>Send us diagnostics</h2>
-        <p>Choose <b>Settings → General → Diagnostics → Export Diagnostics…</b>. It saves a text file with versions, settings and recent logs, with secrets removed. Attach what it tells you to a <a href="/contact?topic=bug">bug report</a>.</p>
+        <p>Open <b>Settings → This app</b>. Under <b>Help</b>, next to <b>Logs and diagnostics</b>, press <b>Export diagnostics…</b>. It saves a text file with versions, which settings are on or off, and the end of the app’s logs, with secrets removed. Check the file, then attach it to a <a href="/contact?topic=bug">bug report</a>.</p>
         <h2>Where your data lives</h2>
         <p>Bots, chats, schedules and memory are stored per organisation under <code>~/.orrabot/orgs/</code>. Make a <a href="/docs/backups">backup</a> before moving or resetting anything.</p>
       </>
