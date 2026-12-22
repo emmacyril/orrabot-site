@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-const SITE = "https://orrabot-site.vercel.app";
+const SITE = "https://www.orrabot.online";
 const TYPES = ["feedback", "bug", "question"] as const;
 type Kind = (typeof TYPES)[number];
 
@@ -67,7 +67,7 @@ export async function POST(req: Request) {
         Accept: "application/json",
         Referer: `${SITE}/contact`,
         Origin: SITE,
-        "User-Agent": "Mozilla/5.0 (compatible; OrraBotSite/1.0; +https://orrabot-site.vercel.app)",
+        "User-Agent": "Mozilla/5.0 (compatible; OrraBotSite/1.0; +https://www.orrabot.online)",
       },
       body: JSON.stringify(payload),
       cache: "no-store",

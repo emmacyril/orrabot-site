@@ -17,7 +17,7 @@ type Card = { os: string; color: string; facts: string[]; links: [label: string,
 export default async function DownloadPage() {
   const d = await getDownloads();
   const cards: Card[] = [
-    { os: "macOS", color: EMI.violet, facts: ["Apple silicon (M1 and later) or Intel", "Open the .dmg and drag OrraBot to Applications"],
+    { os: "macOS", color: EMI.violet, facts: ["Apple silicon (M1 and later) or Intel", "Open the .dmg and drag OrraBot to Applications", "If macOS blocks the first launch: System Settings → Privacy & Security → Open Anyway"],
       links: [["Download for Apple silicon", d.macArm, true], ["Download for Intel Mac", d.macIntel, false]] },
     { os: "Windows", color: EMI.blue, facts: ["64-bit Windows 10 and 11", "Per-user install, no admin rights needed", "If SmartScreen appears: More info → Run anyway"],
       links: [["Download for Windows", d.windows, true]] },

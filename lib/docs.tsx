@@ -13,7 +13,7 @@ export const DOCS: Doc[] = [
       <>
         <h2>1. Install</h2>
         <ul>
-          <li><b>macOS:</b> open the .dmg and drag OrraBot to Applications. If macOS blocks the first launch, right-click the app and choose <b>Open</b>.</li>
+          <li><b>macOS:</b> open the .dmg and drag OrraBot to Applications. If macOS says it could not verify OrraBot, open <b>System Settings → Privacy &amp; Security</b>, choose <b>Open Anyway</b> and confirm (on macOS 14 and earlier: right-click the app and choose <b>Open</b>).</li>
           <li><b>Windows:</b> run the setup .exe. If SmartScreen shows “unknown publisher”, choose <b>More info → Run anyway</b>.</li>
           <li><b>Linux:</b> install the .deb on Ubuntu/Debian, or run the .AppImage on other distributions.</li>
         </ul>
@@ -156,7 +156,7 @@ export const DOCS: Doc[] = [
         <h2>Pair a phone</h2>
         <ol>
           <li>Install the OrraBot companion app on your phone (Android: from the <a href="/download">download page</a>).</li>
-          <li>On the desktop, choose <b>Pair a phone or another computer → Create pairing code</b>. Pick <b>Full access</b> or <b>Chat and approvals only</b>.</li>
+          <li>On the desktop, open <b>Settings → Remote access</b> and choose <b>Pair a device</b>.</li>
           <li>Scan the QR code in the phone app, or under <b>Having trouble?</b> type the <b>Pairing address</b> and <b>Manual code</b>.</li>
         </ol>
         <p>Codes work once and expire after five minutes. Use <b>Create a new code</b> if one runs out.</p>
@@ -250,7 +250,7 @@ export const DOCS: Doc[] = [
         <h2>“Permission denied” on another organisation’s files</h2>
         <p>Only one organisation is open at a time, and the others are locked on disk. Switch to that organisation first.</p>
         <h2>macOS or Windows blocks the installer</h2>
-        <p>macOS: right-click the app and choose <b>Open</b>. Windows SmartScreen: <b>More info → Run anyway</b>.</p>
+        <p>macOS: try to open OrraBot once, then open <b>System Settings → Privacy &amp; Security</b>, choose <b>Open Anyway</b> and confirm (on macOS 14 and earlier: right-click the app and choose <b>Open</b>). Windows SmartScreen: <b>More info → Run anyway</b>.</p>
         <h2>The phone won’t pair</h2>
         <p>Pairing codes expire after five minutes; create a new one. For Direct Wi-Fi pairing both devices must be on the same network. Try <b>Secure HTTPS pairing</b> if the network blocks local connections.</p>
         <h2>Webhooks don’t fire</h2>
