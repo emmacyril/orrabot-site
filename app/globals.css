@@ -251,7 +251,7 @@ p{margin:0}
 
 /* pricing */
 .tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px;text-align:left}
-@media (max-width:1240px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:860px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.tiers{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1240px){.tiers{grid-template-columns:repeat(6,minmax(0,1fr))}.tiers>.tier{grid-column:span 2}.tiers>.tier:nth-child(n+4){grid-column:span 3}}@media (max-width:860px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.tiers>.tier,.tiers>.tier:nth-child(n+4){grid-column:auto}.tiers>.tier:last-child{grid-column:1/-1}}@media (max-width:600px){.tiers{grid-template-columns:minmax(0,1fr)}.tiers>.tier:last-child{grid-column:auto}}
 .tier{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;gap:16px}
 .tier.pick{border:2px solid var(--violet);box-shadow:0 20px 50px -30px var(--violet)}
 .tier .nm{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--ink-2)}
