@@ -250,9 +250,9 @@ p{margin:0}
 .pc span{font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 
 /* pricing */
-.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px;text-align:left}
-@media (max-width:1060px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.tiers{grid-template-columns:minmax(0,1fr)}}
-.tier{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px;text-align:left}
+@media (max-width:1240px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:860px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;gap:16px}
 .tier.pick{border:2px solid var(--violet);box-shadow:0 20px 50px -30px var(--violet)}
 .tier .nm{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--ink-2)}
 .tier .price{font-size:44px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}

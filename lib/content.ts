@@ -153,23 +153,26 @@ export const BILLING_URL = "https://accounts.orrabot.online/v1/billing";
 export const SALES_EMAIL = "sales@orrabot.online";
 const checkout = (plan: string) => `${BILLING_URL}/checkout?plan=${plan}`;
 
-/** Per person per month, in USD (the same prices as billing.ts PLANS). */
+/** Per person per month, in USD (the same prices as billing.ts PLANS). yearly: per person for a year, two months free
+ * (Business: $18 a month). Everyone brings their own AI. */
 export const TIERS = [
-  { name: "Free", monthly: 0, note: "Free forever", cta: "Download", href: "/download", primary: false,
-    items: ["1 person", "1 assistant", "1 automation"] },
-  { name: "Starter", monthly: 6, note: "Billed monthly", cta: "Get Starter", href: checkout("starter"), primary: false,
-    items: ["5 assistants", "10 automations"] },
-  { name: "Pro", monthly: 12, note: "Billed monthly", cta: "Get Pro", href: checkout("pro"), primary: true,
-    items: ["Unlimited assistants and automations", "The phone app", "Remote access", "Voice"] },
-  { name: "Business", monthly: 24, note: "Billed monthly, for 5 people or more", cta: "Get Business", href: checkout("business"), primary: false,
-    items: ["Everything in Pro", "Admin and shared assistants", "Budgets and the audit log"] },
+  { name: "Free", monthly: 0, yearly: 0, note: "Free forever", cta: "Download", href: "/download", primary: false,
+    items: ["1 assistant", "1 automation", "Phone app on the same Wi-Fi or private network", "Free voices"] },
+  { name: "Starter", monthly: 6, yearly: 60, note: "Billed monthly, or $60 a year (2 months free)", cta: "Get Starter", href: checkout("starter"), primary: false,
+    items: ["5 assistants", "10 automations", "The phone app", "30 minutes of paid voices a month"] },
+  { name: "Pro", monthly: 15, yearly: 150, note: "Billed monthly, or $150 a year (2 months free)", cta: "Get Pro", href: checkout("pro"), primary: true,
+    items: ["Unlimited assistants and automations", "Your phone from anywhere, through OrraBot", "120 minutes of paid voices a month"] },
+  { name: "Power", monthly: 29, yearly: 290, note: "Billed monthly, or $290 a year (2 months free)", cta: "Get Power", href: checkout("power"), primary: false,
+    items: ["Everything in Pro", "500 minutes of paid voices a month", "More computers at once"] },
+  { name: "Business", monthly: 22, yearly: 216, note: "Billed monthly, or $18 a month billed yearly. For 3 people or more", cta: "Get Business", href: checkout("business"), primary: false,
+    items: ["Everything in Pro", "Admin and shared assistants", "Budgets and the audit log", "Business self-hosting licence", "300 minutes of paid voices a person, shared by the team"] },
 ] as const;
 
 export const FAQS = [
   ["How is OrraBot different from an AI assistant?", "An assistant answers questions. OrraBot bots do the work: each has its own computer, signs in to your apps, runs on a schedule and asks before anything risky. You can run many at once."],
   ["What is an organisation?", "A completely separate workspace for one company: its own bots, Chief of Staff, channels, memory, AI logins, API keys, budget and brand. Only one runs at a time, and the others are locked on disk while you work."],
   ["Which AI do the bots use?", "Praxiom is built in: paste a Praxiom API key and your bots are ready. Turn on Other AI providers to also use Claude, Codex, DeepSeek, local models such as Ollama, or any OpenAI-compatible service. You pick a model per bot and can switch whenever you like."],
-  ["How much does it cost to run?", "The Free plan costs nothing: 1 person, 1 assistant and 1 automation. Starter, Pro and Business are priced per person per month in US dollars, paid by card or with Espees. AI usage is billed by your provider as usual. Cloud desktops and hosted voices are billed by those services, only if you use them."],
+  ["How much does it cost to run?", "The Free plan costs nothing: 1 assistant, 1 automation, the phone app on your own Wi-Fi and free voices. Starter is $6, Pro $15 and Power $29 per person a month; pay for a year and you get 2 months free. Business is $22 per person a month, or $18 billed yearly, for 3 people or more. Enterprise starts at $20,000 a year. Prices are in US dollars, paid by card or with Espees. Paid plans include minutes of paid voices each month. You bring your own AI, so AI usage is billed by your provider as usual."],
   ["Does my data leave my computer?", "Transcripts, memory and keys stay on your machine. Bots send prompts to the AI provider you chose and use the apps you connected. OrraBot itself collects no analytics."],
   ["Can a bot control my own computer?", "Only if you turn it on, and only on macOS or Ubuntu with Xorg. Otherwise bots use a separate cloud desktop or a local virtual machine."],
   ["Where do I get help?", "The help centre at /docs covers setup, AI providers, automations, phones and backups. For anything else, use the contact form."],

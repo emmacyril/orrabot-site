@@ -10,9 +10,10 @@
         "whiteLabel": false,
         "assistants": 1,
         "automations": 1,
-        "phone": false,
+        "phone": true,
         "remoteAccess": false,
-        "voice": false
+        "voice": true,
+        "voiceMinutes": 0
       },
       "starter": {
         "organisations": 1,
@@ -20,9 +21,10 @@
         "whiteLabel": false,
         "assistants": 5,
         "automations": 10,
-        "phone": false,
+        "phone": true,
         "remoteAccess": false,
-        "voice": false
+        "voice": true,
+        "voiceMinutes": 30
       },
       "pro": {
         "organisations": 3,
@@ -32,7 +34,19 @@
         "automations": null,
         "phone": true,
         "remoteAccess": true,
-        "voice": true
+        "voice": true,
+        "voiceMinutes": 120
+      },
+      "power": {
+        "organisations": 3,
+        "exports": true,
+        "whiteLabel": false,
+        "assistants": null,
+        "automations": null,
+        "phone": true,
+        "remoteAccess": true,
+        "voice": true,
+        "voiceMinutes": 500
       },
       "business": {
         "organisations": null,
@@ -42,7 +56,8 @@
         "automations": null,
         "phone": true,
         "remoteAccess": true,
-        "voice": true
+        "voice": true,
+        "voiceMinutes": 300
       },
       "agency": {
         "organisations": null,
@@ -52,7 +67,8 @@
         "automations": null,
         "phone": true,
         "remoteAccess": true,
-        "voice": true
+        "voice": true,
+        "voiceMinutes": 300
       }
     }
   },
