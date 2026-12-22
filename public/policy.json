@@ -69,7 +69,7 @@
   "services": {
     "controlPlaneUrl": "https://accounts.orrabot.online",
     "billingUrl": "https://accounts.orrabot.online/v1/billing",
-    "voiceUrl": "https://voice.eminifybot.com",
+    "voiceUrl": "https://voice.orrabot.online",
     "voiceKey": "h21DWtfUE2egtO43W6sIhlOa8ptGkPUPlSaOfocm"
   }
 }
