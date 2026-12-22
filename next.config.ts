@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/pricing", destination: "/#pricing", permanent: false }];
+  },
   async headers() {
     return [{
       // Read by every OrraBot install; changes must reach them within minutes.
